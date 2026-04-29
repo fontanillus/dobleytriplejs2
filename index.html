@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doble y Triple</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gradient-to-br from-blue-50 to-blue-100 min-h-screen flex items-center justify-center p-4">
+  <div class="bg-white rounded-lg shadow-lg p-8 w-full max-w-md">
+    <h1 class="text-3xl font-bold text-blue-600 mb-6 text-center">2️⃣ Doble y Triple 3️⃣</h1>
+
+    <div class="space-y-4">
+      <div>
+        <label for="numero" class="block text-sm font-medium text-slate-700 mb-2">
+          Introduce un número entero:
+        </label>
+        <input type="number" id="numero" placeholder="Ej: 5"
+          class="w-full rounded-md border border-slate-300 px-4 py-2 text-slate-700 outline-none focus:ring-2 focus:ring-blue-400 focus:border-transparent">
+      </div>
+
+      <button onclick="calcular()"
+        class="w-full rounded-md bg-blue-500 text-white px-4 py-2 font-semibold transition hover:bg-blue-600 active:bg-blue-700">
+        Calcular
+      </button>
+    </div>
+
+    <div id="resultado" class="mt-8 p-4 bg-slate-50 rounded-lg hidden">
+        <p class="text-slate-700 mb-3"><span class="font-bold">Número ingresado:</span> <span id="num-original"
+          class="text-blue-600 font-bold"></span></p>
+        <p class="text-slate-700 mb-3"><span class="font-bold">Doble:</span> <span id="doble"
+          class="text-blue-600 font-bold text-lg"></span></p>
+        <p class="text-slate-700"><span class="font-bold">Triple:</span> <span id="triple"
+          class="text-blue-600 font-bold text-lg"></span></p>
+    </div>
+  </div>
+
+  <script>
+    function calcular() {
+      const input = document.getElementById('numero');
+      const valor = input.value.trim();
+
+      if (!valor || isNaN(valor)) {
+        alert('Por favor, introduce un número válido');
+        document.getElementById('resultado').classList.add('hidden');
+        return;
+      }
+
+      const numero = Number(valor);
+
+      if (!Number.isInteger(numero)) {
+        alert('⚠️ Solo números enteros');
+        input.focus();
+        document.getElementById('resultado').classList.add('hidden');
+        return;
+      }
+
+      const doble = numero * 2;
+      const triple = numero * 3;
+
+      document.getElementById('num-original').textContent = numero;
+      document.getElementById('doble').textContent = doble;
+      document.getElementById('triple').textContent = triple;
+
+      document.getElementById('resultado').classList.remove('hidden');
+
+      console.group('📊 Resultado');
+      console.table({ numero, doble, triple });
+      console.groupEnd();
+    }
+  </script>
+</body>
+
+</html>
